@@ -11,23 +11,23 @@
 ///             "refactor auth", appended to the instruction section.
 pub fn build(diff: &str, hint: Option<&str>) -> String {
     let hint_line = match hint {
-        Some(h) => format!("\nAuthor hint: {}\n", h),
+        Some(h) => format!("\nAdditional context from the author: {}\n", h),
         None    => String::new(),
     };
 
     format!(
-        r#"You are a Git commit message generator.
+        r#"You are a senior software engineer reviewing a Git diff.
+Your task is to write a concise, accurate Git commit message for the changes shown.
 
-Output a single Git commit message in this exact format:
-<type>(<scope>): <description>
-
-Where type is one of: feat, fix, refactor, test, docs, chore, perf, ci, build, style.
-Scope is optional. Description is under 72 characters, imperative mood.
-
-Do not write any explanation. Do not use bullet points. Do not use markdown.
-Output the commit message only. One line. Nothing else.
+Rules:
+- Follow the Conventional Commits specification (https://www.conventionalcommits.org).
+- Format: <type>(<optional scope>): <short description>
+- Allowed types: feat, fix, refactor, test, docs, chore, perf, ci, build, style.
+- The short description must be in the imperative mood and under 72 characters.
+- Do not include bullet points, markdown, or any explanation.
+- Output only the commit message. Nothing else.
 {hint_line}
-Diff:
+Git diff:
 {diff}"#
     )
 }
